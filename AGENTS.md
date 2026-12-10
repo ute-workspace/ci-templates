@@ -25,7 +25,7 @@ https://app.notion.com/p/42b835bcec6d8181ab68e72f3c344479
 ## Commands
 
 Run from the repository root; needs Python 3 with PyYAML, `git`, `bash`,
-`make` and `pre-commit`.
+`make`, `pre-commit` and `shellcheck` on `PATH` (`make lint` fails without it).
 
 ```bash
 make ci     # every check below, as Jenkins runs it

@@ -6,7 +6,7 @@ import unittest
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
 SCANNED = ("docs", "examples")
-IMAGE_LINE = re.compile(r"^\s*(?:-\s*)?image:\s*(?P<ref>\S+)")
+IMAGE_LINE = re.compile(r"""^\s*(?:-\s*)?(?P<q>["']?)image(?P=q):\s*(?P<ref>\S+)""")
 DIGEST_REF = re.compile(r"^[^\s@]+@sha256:(?:[0-9a-f]{64}|<digest>)$")
 
 
@@ -51,6 +51,7 @@ class DocsImagePinsTest(unittest.TestCase):
             (root / "examples").mkdir()
             (root / "examples" / "c.yaml").write_text(
                 "a:\n  image: nginx:1.27\nb:\n  - image: nginx\nc:\n  image: x@sha256:abc\n"
+                "d:\n  'image': example-api:latest\ne:\n  \"image\": example-api:1\n"
             )
             self.assertEqual(
                 unpinned_images(root),
@@ -58,6 +59,8 @@ class DocsImagePinsTest(unittest.TestCase):
                     "examples/c.yaml:2: nginx:1.27",
                     "examples/c.yaml:4: nginx",
                     "examples/c.yaml:6: x@sha256:abc",
+                    "examples/c.yaml:8: example-api:latest",
+                    "examples/c.yaml:10: example-api:1",
                 ],
             )
 

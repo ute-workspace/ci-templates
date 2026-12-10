@@ -56,7 +56,7 @@ jobs:
 
 ## Development
 
-Needs Python 3 with PyYAML, `git`, `bash`, `make` and [pre-commit](https://pre-commit.com/).
+Needs Python 3 with PyYAML, `git`, `bash`, `make`, [pre-commit](https://pre-commit.com/) and `shellcheck` on `PATH`.
 
 ```bash
 make ci              # every check: make yaml, make test, make lint

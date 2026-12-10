@@ -36,15 +36,16 @@ services:
 ### Locally built images
 
 A service whose image is built on the host and exists in no registry has a
-`build:` section, no `image:` line, and `pull_policy: never`. When the stack
-re-pulls images on redeploy (`docker compose pull` or `up --pull always`), the
-pull of such an image fails without this setting, and so does the redeploy.
+`build:` section and no `image:` line. Compose builds it and skips it when the
+stack re-pulls images on redeploy (`docker compose pull` or
+`up --pull always`). Do not name it with a tag such as `example-api:latest`:
+Compose would then try to pull that name, which exists in no registry, and the
+redeploy would fail.
 
 ```yaml
 services:
   api:
     build: .
-    pull_policy: never
 ```
 
 ### No host ports

@@ -77,8 +77,8 @@ unaffected by either action and roll back only by changing their own pin.
 ## Required credentials
 
 `make ci` requires no secret. The Jenkins pipeline uses only the
-credentials its `jenkins-library` steps bind (SonarQube token). The reusable workflows this repository ships declare
-their own required secrets (`ANSIBLE_PRIVATE_KEY`, `GHCR_USERNAME`,
+credentials its `jenkins-library` steps bind (SonarQube token). The reusable
+workflows this repository ships declare their own required secrets (`ANSIBLE_PRIVATE_KEY`, `GHCR_USERNAME`,
 `GHCR_TOKEN`, `RUNTIME_ENV_CONTENT`, `ANSIBLE_REPOSITORY_TOKEN`,
 `GITOPS_REPOSITORY_TOKEN`); see `docs/architecture.md` (Security model) —
 those are supplied by the calling/consumer repository, not this one.
@@ -86,7 +86,9 @@ those are supplied by the calling/consumer repository, not this one.
 ## Local gates
 
 Before opening or updating a PR, run from the repository root what Jenkins
-runs (needs Python 3 with PyYAML, `git`, `bash`, `make` and `pre-commit`):
+runs (needs Python 3 with PyYAML, `git`, `bash`, `make`, `pre-commit` and
+`shellcheck` on `PATH`; `make lint` fails without `shellcheck`, which
+actionlint needs to check the workflows' `run:` scripts):
 
 ```bash
 make ci

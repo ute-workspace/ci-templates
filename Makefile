@@ -24,6 +24,8 @@ yaml:
 test:
 	$(PYTHON) -m unittest discover -s tests -v
 
-# Every hook of .pre-commit-config.yaml on all files.
+# Every hook of .pre-commit-config.yaml on all files. actionlint checks the
+# run: scripts of the workflows only when shellcheck is on PATH, so it is required.
 lint:
+	@command -v shellcheck >/dev/null || { echo "shellcheck is not on PATH: run make deps (adds ~/.local/bin) or install shellcheck" >&2; exit 1; }
 	$(PRE_COMMIT) run --all-files --show-diff-on-failure
