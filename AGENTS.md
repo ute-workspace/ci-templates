@@ -3,12 +3,18 @@
 Public, versioned reusable GitHub Actions workflows (`workflow_call`) for
 internal and client repositories. This repository owns the GitHub Actions
 pipeline implementation; Jenkins shared steps live in `jenkins-library`.
+Legacy: kept for existing consumers until roadmap item 14 moves them to
+`jenkins-library` and Zot; the repository is then archived.
+
+UTE Specification v1.1:
+https://app.notion.com/p/42b835bcec6d8181ab68e72f3c344479
 
 ## Stack and layout
 
 - `.github/workflows/` — the five reusable workflows (`container-release.yml`,
   `node-container-release.yml`, `node-ci.yml`, `ansible-deploy.yml`,
-  `gitops-image-promotion.yml`) and `validate.yml`, this repository's own CI.
+  `gitops-image-promotion.yml`), kept unchanged for existing consumers.
+- `Jenkinsfile` and `Makefile` — this repository's own CI (`make ci`).
 - `scripts/check-copied-standards.sh` — canonical copied agent standards
   check, embedded verbatim in every reusable workflow.
 - `tests/` — Python `unittest` unit and workflow integration tests.
@@ -18,30 +24,23 @@ pipeline implementation; Jenkins shared steps live in `jenkins-library`.
 
 ## Commands
 
-Run from the repository root; needs Python 3 with PyYAML, `git` and `bash`.
+Run from the repository root; needs Python 3 with PyYAML, `git`, `bash`,
+`make` and `pre-commit`.
 
 ```bash
-# Workflow YAML validation (no output means every file parsed)
-python3 - <<'PY'
-import pathlib, yaml
-for path in pathlib.Path('.github/workflows').glob('*.y*ml'):
-    yaml.safe_load(path.read_text())
-PY
-
-# Unit and workflow integration tests
-python3 -m unittest discover -s tests -v
-
-# Linters and hygiene hooks (pre-commit-hooks, gitleaks, yamllint,
-# actionlint, shellcheck, ruff); `pre-commit install` runs them on commit
-pre-commit run --all-files
+make ci     # every check below, as Jenkins runs it
+make yaml   # parse every workflow file
+make test   # unit and workflow integration tests
+make lint   # pre-commit hooks (pre-commit-hooks, gitleaks, yamllint,
+            # actionlint, shellcheck, ruff); `pre-commit install` runs them on commit
 ```
 
 ## Gates
 
 - Run the commands above before opening a PR or marking it ready.
-- `validate.yml` runs the same `yaml`, `tests` and `lint` jobs on pull
-  requests and on push to `main`; they are skipped while a PR is a draft.
-  It is the required check.
+- Jenkins (`Jenkinsfile`) runs `make ci`, the copied standards check, a
+  secret scan and SonarQube on pull requests and on `main`. It is the only CI
+  and the required check.
 - `CODEOWNERS` governs required review.
 
 ## Project rules
@@ -62,5 +61,5 @@ pre-commit run --all-files
   warns. The `.agents/core`, `.agent-standards.yml`,
   `.claude/skills` and `.agents/skills` paths it names are what it detects
   in caller projects.
-- Changes to `validate.yml` are documented in `docs/ci-cd.md`.
+- Changes to `Jenkinsfile` or `Makefile` are documented in `docs/ci-cd.md`.
 - `CHANGELOG.md` is for releases only.

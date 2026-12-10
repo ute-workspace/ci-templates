@@ -8,6 +8,9 @@ code and no runtime service; consumers reference a workflow file at a tag
 or commit SHA and pass inputs/secrets to it. See `docs/product-overview.md`
 for purpose and users.
 
+Legacy: kept for existing consumers until roadmap item 14 moves them to
+`jenkins-library` and Zot; the repository is then archived.
+
 ## Components
 
 - `.github/workflows/container-release.yml` — builds a container image,
@@ -26,7 +29,7 @@ for purpose and users.
   GitOps repository, updates a Kustomize image reference to an immutable
   digest, validates the rendered manifests, and opens a pull request there.
   It never applies manifests to a cluster directly.
-- `.github/workflows/validate.yml` — this repository's own CI; see
+- `Jenkinsfile` and `Makefile` — this repository's own CI (`make ci`); see
   `docs/ci-cd.md`.
 - `scripts/check-copied-standards.sh` — canonical copied agent standards
   check. Each reusable workflow embeds its body verbatim in a "Check for
@@ -35,7 +38,7 @@ for purpose and users.
 - `docs/action-pinning.md` — third-party action pinning policy.
 - `docs/client-deployment.md` — deployment topology guidance for
   consumers (Compose via self-hosted runner, or Kubernetes via GitOps) and
-  rules for development stacks on Compose or Portainer Git stacks.
+  rules for Compose development stacks.
 - `examples/*.yml` — example caller workflows showing how a consumer repo
   invokes each reusable workflow.
 

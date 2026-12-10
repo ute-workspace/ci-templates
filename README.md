@@ -3,6 +3,11 @@
 [![](https://img.shields.io/badge/python-3.13-green)](https://www.python.org/) [![](https://img.shields.io/badge/actionlint-1.7.12-green)](https://github.com/rhysd/actionlint) [![](https://img.shields.io/badge/yamllint-1.38.0-green)](https://yamllint.readthedocs.io/) [![](https://img.shields.io/badge/shellcheck-0.11.0-green)](https://www.shellcheck.net/) [![](https://img.shields.io/badge/ruff-0.17.6-green)](https://docs.astral.sh/ruff/) ![](https://img.shields.io/badge/cleanup-2026--11--20-blue) [![](https://img.shields.io/badge/repo--cleanup--audit-v1.0.0-blueviolet)](https://github.com/ute-workspace/agent-standards/blob/04ac8cd3158f75fefc8bd5986f58706af005ab63/skills/repo-cleanup-audit/SKILL.md) <!-- repo-cleanup-audit -->
 
 Public, versioned reusable GitHub Actions workflows for internal and client repositories.
+Legacy: kept for existing consumers until roadmap item 14 moves them to
+`jenkins-library` and Zot; the repository is then archived.
+
+UTE Specification v1.1:
+https://app.notion.com/p/42b835bcec6d8181ab68e72f3c344479
 
 The repository contains generic CI/CD code only: no internal network topology, no
 customer configuration and no secrets. Client projects keep their own GitHub
@@ -51,17 +56,18 @@ jobs:
 
 ## Development
 
-Needs Python 3 with PyYAML, `git`, `bash` and [pre-commit](https://pre-commit.com/).
+Needs Python 3 with PyYAML, `git`, `bash`, `make` and [pre-commit](https://pre-commit.com/).
 
 ```bash
-pre-commit install                         # run the hooks on every commit
-pre-commit run --all-files                 # hygiene hooks, gitleaks, yamllint, actionlint, shellcheck, ruff
-python3 -m unittest discover -s tests -v   # unit and workflow integration tests
+make ci              # every check: make yaml, make test, make lint
+make yaml            # parse every workflow file
+make test            # unit and workflow integration tests
+make lint            # pre-commit: hygiene hooks, gitleaks, yamllint, actionlint, shellcheck, ruff
+pre-commit install   # run the hooks on every commit
 ```
 
-`validate.yml` runs the same checks on pull requests that are not drafts and
-on push to `main`;
-see [docs/ci-cd.md](docs/ci-cd.md).
+Jenkins (`Jenkinsfile`) runs `make ci` on every pull request and on `main`;
+it is the only CI and the required check. See [docs/ci-cd.md](docs/ci-cd.md).
 
 ## License
 

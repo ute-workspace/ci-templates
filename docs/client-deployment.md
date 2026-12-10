@@ -15,25 +15,35 @@ For Kubernetes, use the release workflow to create a reviewed change in the
 client GitOps repository; Argo CD applies it. Do not store kubeconfig in a
 general CI secret when an in-cluster GitOps controller can reconcile safely.
 
-## Development stacks on Compose or Portainer Git stacks
+## Compose development stacks
 
-Client development environments that run as Docker Compose stacks, including
-Portainer Git stacks that redeploy on every commit, follow these rules. They
-apply to development environments only: production deployments use the
-runner and Ansible or the GitOps path above, and none of this repository's
-reusable workflows drive Portainer.
+Client development environments that run as Docker Compose stacks follow
+these rules. They apply to development environments only: production
+deployments use the runner and Ansible or the GitOps path above.
 
-### Locally built images
+### Images by digest
 
-Set `pull_policy: never` on every service whose image is built on the host and
-exists in no registry. When the stack re-pulls images on redeploy (Portainer's
-re-pull image option, `docker compose pull` or `up --pull always`), the pull
-of such an image fails without this setting, and so does the redeploy.
+Reference every registry image by digest (`<name>@sha256:<digest>`), never by
+a mutable tag such as `:latest`: a redeploy then runs exactly the build that
+was reviewed, and a re-pull cannot change it.
 
 ```yaml
 services:
   api:
-    image: example-api:latest
+    image: example-api@sha256:<digest>
+```
+
+### Locally built images
+
+A service whose image is built on the host and exists in no registry has a
+`build:` section, no `image:` line, and `pull_policy: never`. When the stack
+re-pulls images on redeploy (`docker compose pull` or `up --pull always`), the
+pull of such an image fails without this setting, and so does the redeploy.
+
+```yaml
+services:
+  api:
+    build: .
     pull_policy: never
 ```
 
@@ -67,7 +77,7 @@ Vite, webpack-dev-server and the Angular dev server reject requests whose
 ### On-demand services
 
 Development services that are started only when needed belong to a Compose
-profile, so `docker compose up` and a Git-stack redeploy skip them, and use
+profile, so `docker compose up` and a redeploy skip them, and use
 `restart: "no"`. Start one with `docker compose --profile tools up -d <service>`
 or `docker compose --profile tools run --rm <service>`. Long-running services
 keep `restart: unless-stopped`.
@@ -75,7 +85,7 @@ keep `restart: unless-stopped`.
 ```yaml
 services:
   migrate:
-    image: example-api:latest
+    image: example-api@sha256:<digest>
     profiles: [tools]
     restart: "no"
 ```
