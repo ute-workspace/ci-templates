@@ -1,6 +1,6 @@
 ---
-# Enable locally with `pre-commit install`; the `lint` job of validate.yml runs
-# the same hooks on pull requests that are not drafts and on push to main.
+# Enable locally with `pre-commit install`; `make lint` runs these hooks, and
+# Jenkins runs them through `make ci` on pull requests and on main.
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c  # frozen: v6.0.0
