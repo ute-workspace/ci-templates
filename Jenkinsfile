@@ -1,6 +1,7 @@
-// SonarQube analysis of this repository. SonarQube is internal and is reached
-// only from Jenkins, so this pipeline runs it; the required check stays the
-// GitHub Actions workflow validate.yml (linters and tests).
+// The only CI of this repository and its required check: copied agent
+// standards, secret scan, `make ci` (workflow YAML parse, unit and workflow
+// integration tests, every pre-commit hook) and SonarQube analysis, which is
+// internal and reached only from Jenkins.
 @Library('jenkins-library') _
 
 pipeline {
@@ -25,18 +26,18 @@ pipeline {
       steps { secretScan() }
     }
 
-    stage('Tests') {
+    stage('CI') {
       steps {
-        // The same unit and workflow integration tests as validate.yml, in a
-        // container that has Python 3.13 and git; --user keeps the files it
-        // writes owned by the agent user.
+        // `make ci` in a container that has Python 3.13, git and make; the
+        // Makefile pins PyYAML and pre-commit. --user keeps the files it writes
+        // owned by the agent user.
         sh """#!/usr/bin/env bash
           set -euo pipefail
           docker run --rm --user "\$(id -u):\$(id -g)" -e HOME=/tmp \\
             -v "\$WORKSPACE:/workspace" -w /workspace "\$PYTHON_IMAGE" sh -lc '
-            pip install --quiet --user PyYAML==6.0.2
+            export PATH="\$HOME/.local/bin:\$PATH"
             git config --global --add safe.directory "*"
-            python3 -m unittest discover -s tests -v
+            make deps ci
           '
         """
       }

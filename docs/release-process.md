@@ -7,8 +7,8 @@ that callers reference from their `uses:` line.
   job without a change on the caller's side (a new failing check, a removed
   or renamed input, output or secret, wider permissions) is a major version.
 - **Who and when.** The owner, or an agent the owner asks, after the
-  release's changes are merged to `main` and the last `Validate CI
-  Templates` run on `main` passed.
+  release's changes are merged to `main` and the last Jenkins build of
+  `main` (`make ci`, secret scan, SonarQube quality gate) passed.
 - **Steps.**
   1. In a pull request, rename `## [Unreleased]` in `CHANGELOG.md` to
      `## [X.Y.Z] - <date>` and add a new empty `## [Unreleased]` above it.

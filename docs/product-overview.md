@@ -56,3 +56,7 @@ Five reusable workflows are published (`container-release.yml`,
 `node-container-release.yml`, `node-ci.yml`, `ansible-deploy.yml`,
 `gitops-image-promotion.yml`), each with a matching example caller under
 `examples/`. The repository has one tagged release line, `v1`.
+
+Legacy: kept for existing consumers until roadmap item 14 moves them to
+`jenkins-library` and Zot; the repository is then archived. No new consumer or
+workflow is added.
