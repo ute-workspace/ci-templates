@@ -5,6 +5,10 @@ Release notes of each `vX.Y.Z` tag; how a release is made:
 
 ## [Unreleased]
 
+### Changed
+
+- Renovate keeps GitHub-hosted runners on `ubuntu-24.04` until the pinned actionlint accepts `ubuntu-26.04`.
+
 ## [3.0.0] - 2026-11-27
 
 A failed build provenance attestation now fails `container-release.yml`
