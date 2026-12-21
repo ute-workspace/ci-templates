@@ -7,7 +7,7 @@ Release notes of each `vX.Y.Z` tag; how a release is made:
 
 ### Changed
 
-- Renovate keeps GitHub-hosted runners on `ubuntu-24.04` until the pinned actionlint accepts `ubuntu-26.04`.
+- Renovate no longer proposes `ubuntu` runner labels of 26 or later for this repository's workflows (actionlint 1.7.12 rejects `ubuntu-26.04`); remove the rule by hand once actionlint accepts it.
 
 ## [3.0.0] - 2026-11-27
 
