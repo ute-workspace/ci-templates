@@ -4,5 +4,13 @@
   "labels": ["dependencies"],
   "pre-commit": {
     "enabled": true
-  }
+  },
+  "packageRules": [
+    {
+      "description": "Keep GitHub-hosted runners on ubuntu-24.04 until the pinned actionlint knows the newer label (actionlint 1.7.12 rejects ubuntu-26.04, so the lint job fails).",
+      "matchDatasources": ["github-runners"],
+      "matchPackageNames": ["ubuntu"],
+      "allowedVersions": "<26"
+    }
+  ]
 }
